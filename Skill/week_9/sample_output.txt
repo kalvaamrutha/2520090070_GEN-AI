@@ -1,0 +1,2 @@
+BERT layers: 12, tensor shape per layer: (1, 12, 16, 16)
+GPT-2 layers: 12, tensor shape per layer: (1, 12, 13, 13)
