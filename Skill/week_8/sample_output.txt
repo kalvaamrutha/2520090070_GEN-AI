@@ -1,0 +1,34 @@
+Scaled Dot-Product Attention
+----------------------------
+Query Shape: torch.Size([1, 3, 4])
+Key Shape: torch.Size([1, 3, 4])
+Value Shape: torch.Size([1, 3, 4])
+
+Attention Weights:
+tensor([[[0.5881, 0.0453, 0.3667],
+         [0.3924, 0.0657, 0.5419],
+         [0.2179, 0.3183, 0.4638]]])
+
+Attention Output:
+tensor([[[-0.4984, -1.4640,  0.3907,  0.4382],
+         [-0.3015, -1.2190,  0.5728,  0.0043],
+         [-0.5729, -1.1167,  0.4265, -0.2845]]])
+
+Output Shape: torch.Size([1, 3, 4])
+
+
+Multi-Head Attention
+--------------------
+Input Shape: torch.Size([1, 3, 8])
+Number of Heads: 2
+Attention Weights Shape: torch.Size([1, 2, 3, 3])
+
+Multi-Head Attention Output:
+tensor([[[-0.5357, -0.4046, -0.0342,  0.4686,  0.4841,  0.0199, -0.3030,
+           0.4653],
+         [-0.4582, -0.3927, -0.0842,  0.4926,  0.5151,  0.0155, -0.2474,
+           0.4890],
+         [-0.5494, -0.4672, -0.0379,  0.4824,  0.5183,  0.0254, -0.3127,
+           0.4933]]], grad_fn=<UnsafeViewBackward0>)
+
+Output Shape: torch.Size([1, 3, 8])
