@@ -11,7 +11,7 @@ Compare three Transformer families behind one FastAPI server:
 ## Project Structure
 
 ```text
-skill 10/
+week_10/
 ├── .gitignore          # Excludes .venv/, __pycache__/, *.pyc, and .DS_Store
 ├── README.md           # Lab documentation and observed output
 ├── app.py              # FastAPI server exposing /, /compare, /golden, and /docs
@@ -32,7 +32,7 @@ uv pip install -r requirements.txt
 uvicorn app:app --reload
 ```
 
-*(Alternatively, `python app.py` starts Uvicorn on `127.0.0.1:8000`. Run from inside `skill 10/`, because `GET /` serves the relative path `static/index.html`.)*
+*(Alternatively, `python app.py` starts Uvicorn on `127.0.0.1:8000`. Run from inside `week_10/`, because `GET /` serves the relative path `static/index.html`.)*
 
 Endpoints:
 
