@@ -1,0 +1,56 @@
+Loading GPT-2 model...
+Model loaded successfully!
+
+============================================================
+PROMPT: The cat is
+============================================================
+Input Token IDs: [464, 3797, 318]
+
+Top 5 Next-Token Candidates:
+--------------------------------------------------
+Rank: 1 | Token: ' a' | Probability: 0.064333
+Rank: 2 | Token: ' still' | Probability: 0.033349
+Rank: 3 | Token: ' not' | Probability: 0.029781
+Rank: 4 | Token: ' now' | Probability: 0.023039
+Rank: 5 | Token: ' in' | Probability: 0.020841
+
+============================================================
+PROMPT: Artificial intelligence is
+============================================================
+Input Token IDs: [8001, 9542, 4430, 318]
+
+Top 5 Next-Token Candidates:
+--------------------------------------------------
+Rank: 1 | Token: ' a' | Probability: 0.120450
+Rank: 2 | Token: ' the' | Probability: 0.052542
+Rank: 3 | Token: ' not' | Probability: 0.043238
+Rank: 4 | Token: ' an' | Probability: 0.030921
+Rank: 5 | Token: ' now' | Probability: 0.020619
+
+============================================================
+PROMPT: India is a
+============================================================
+Input Token IDs: [21569, 318, 257]
+
+Top 5 Next-Token Candidates:
+--------------------------------------------------
+Rank: 1 | Token: ' country' | Probability: 0.078007
+Rank: 2 | Token: ' very' | Probability: 0.030766
+Rank: 3 | Token: ' nation' | Probability: 0.030165
+Rank: 4 | Token: ' major' | Probability: 0.024703
+Rank: 5 | Token: ' world' | Probability: 0.019372
+
+============================================================
+PROMPT: Machine learning helps
+============================================================
+Input Token IDs: [37573, 4673, 5419]
+
+Top 5 Next-Token Candidates:
+--------------------------------------------------
+Rank: 1 | Token: ' us' | Probability: 0.298635
+Rank: 2 | Token: ' you' | Probability: 0.126126
+Rank: 3 | Token: ' to' | Probability: 0.085227
+Rank: 4 | Token: ' people' | Probability: 0.027376
+Rank: 5 | Token: ' the' | Probability: 0.017393
+
+Results saved to week7_probability_results.csv
