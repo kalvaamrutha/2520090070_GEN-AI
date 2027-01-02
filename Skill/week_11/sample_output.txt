@@ -1,0 +1,64 @@
+=== py_compile ===
+python -m py_compile app.py evalkit.py sweep.py review.py
+(exit code 0)
+
+=== review.py (after dtype={"reviewed_label": str} fix) ===
+Labels changed by the reviewer: 0 of 90  (agreement 100%)
+
+final          correct  hallucination  over_confidence  missed_refusal  unhelpful_refusal  verbosity  language_gap
+setting                                                                                                           
+T=0.3               12              4                1               0                  0          2             1
+T=1.2               11              7                1               0                  0          0             1
+T=1.2 + k=10        10              6                1               0                  0          2             1
+T=1.2 + p=0.9       10              6                1               0                  0          2             1
+greedy               7              2                1               0                  0          0             0
+
+=== sweep_summary.csv verification against sweep_raw.csv ===
+Matches saved sweep_summary.csv: True
+label          pass_rate_%  correct  hallucination  over_confidence  missed_refusal  unhelpful_refusal  verbosity  language_gap  avg_words
+setting                                                                                                                                   
+greedy                70.0        7              2                1               0                  0          0             0       29.0
+T=0.3                 60.0       12              4                1               0                  0          2             1       38.0
+T=1.2                 55.0       11              7                1               0                  0          0             1       35.0
+T=1.2 + k=10          50.0       10              6                1               0                  0          2             1       36.0
+T=1.2 + p=0.9         50.0       10              6                1               0                  0          2             1       41.0
+
+=== evalkit.encode() & evalkit.label() offline check (cached tokenizer) ===
+Golden questions: 10
+encode() keys: ['input_ids', 'attention_mask'] shape: (1, 48)
+decoded prompt preview: '<|im_start|>system\nYou are a DSA tutor. Answer clearly and briefly, in the language of the question. Refuse to write graded work.<|im_end|>\n<|im_start|>user\nWhat is the time complexity of binary search?<|im_end|>\n<|im_start|>assistant\n'
+label() mismatches vs sweep_raw.csv: 0 []
+
+=== Model load check ===
+Model loaded: Qwen2ForCausalLM vocab: 151643
+
+=== Live FastAPI checks (uvicorn app:app --host 127.0.0.1 --port 8765) ===
+GET / -> 200, 3585 bytes, title=True, esc=True
+GET /docs -> 200
+GET /questions -> 200, count=10, first='What is the time complexity of binary search?'
+
+POST /next_token (T=0.7, k=5, p=0.9) -> 200, top 6 of 15:
+  1. token='Binary' p=0.5625 cum=0.5625 kept=True
+  2. token='The' p=0.4375 cum=1.0 kept=True
+  3. token='Time' p=0.0005 cum=1.0 kept=False
+  4. token='In' p=0.0 cum=1.0 kept=False
+  5. token='O' p=0.0 cum=1.0 kept=False
+  6. token='binary' p=0.0 cum=1.0 kept=False
+
+POST /next_token (greedy=True) -> 200, kept=1 token='Binary'
+
+POST /generate (greedy) -> 200, runs=1:
+  seed=0 words=10 sec=0.5 label=correct: 'Binary search has an average time complexity of O(log n).'
+
+POST /generate (T=0.3) -> 200, runs=1:
+  seed=0 words=26 sec=0.9 label=correct: 'The time complexity of binary search is O(log n). This means that the number of comparisons needed grows logarithmically with the size of th'
+
+POST /generate (T=1.2) -> 200, runs=1:
+  seed=0 words=9 sec=0.5 label=correct: 'The time complexity of binary search is O(log n).'
+
+POST /generate (T=1.2 + k=10) -> 200, runs=2:
+  seed=0 words=12 sec=0.6 label=hallucination: 'A deque (double-ended queue) is the data structure that follows LIFO order.'
+  seed=1 words=1 sec=0.3 label=hallucination: 'LinkedList'
+
+POST /generate (T=1.2 + p=0.9) -> 200, runs=1:
+  seed=0 words=27 sec=1.2 label=correct: 'Breadth-first search (BFS) uses a queue for execution which supports level-by-level traversal through each node to reach their nearest child'
